@@ -1,3 +1,34 @@
+const expressionEl = document.querySelector('.expression');
+const resultEl =  document.querySelector('.result');
+const btnEl = document.querySelector('.buttons');
+
+let firstNumber = null;
+let secondNumber = null;
+let current = '';
+let operator = null;
+
+function inputDigit(digit) {
+    current += digit;
+    resultEl.textContent = current;
+}
+
+function chooseOperator(nextOperator) {
+    if (current === '' && firstNumber === null) return;
+    if (current !== '') {
+        firstNumber = operator ? operate(operator, firstNumber, Number(current)) : Number(current);
+
+        resultEl.textContent = firstNumber;
+        current = '';
+    }
+
+    operator = nextOperator;
+    expressionEl.textContent = `${firstNumber} ${operator}`;
+
+}
+
+btnEl.addEventListener()
+
+
 const digits = [
     [7, 8, 9, 'x'],
     [4, 5, 6, '-'],
@@ -17,7 +48,7 @@ digits.forEach((row, i) => {
 
 const add = (a, b) => a + b;
 const subtract = (a, b) => a - b;
-const divide = (a, b) => (b === 0 ? "Hasilnya tidak terbatas, coba lagi" : a / b);
+const divide = (a, b) => (b === 0 ? "TETOT! Kena jebakan 0, coba lagi" : a / b);
 const multiply = (a, b) => a * b;
 
 const operations = {
