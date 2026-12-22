@@ -17,7 +17,7 @@ digits.forEach((row, i) => {
 
 const add = (a, b) => a + b;
 const subtract = (a, b) => a - b;
-const divide = (a, b) => a / b;
+const divide = (a, b) => (b === 0 ? "Hasilnya tidak terbatas, coba lagi" : a / b);
 const multiply = (a, b) => a * b;
 
 const operations = {
@@ -37,7 +37,5 @@ function operate(operator, a, b) {
     return operation(a, b);
 }
 
-operate('x', 4, 6);
-operate('+', 5, 6);
-operate('-', 6, 9);
+
 
